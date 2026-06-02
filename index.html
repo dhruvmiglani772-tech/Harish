@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harish Juice & Confectionery | Fresh & Sweet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #fff9f6;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ff6f61;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: #ffa726;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #ff6f61;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 54px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: #ff6f61;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 111, 97, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #e65c50;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: #ff6f61;
+            transform: translateY(-2px);
+        }
+
+        /* Global Section Layout */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 80px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #222;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: #ff6f61;
+        }
+
+        /* About & Features Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 24px;
+            color: #ff6f61;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-bottom: 4px solid #ff6f61;
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            color: #ffa726;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .menu-category {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+        }
+
+        .menu-category h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ff6f61;
+            border-bottom: 2px solid #ffe57f;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .menu-table td {
+            padding: 12px 0;
+            border-bottom: 1px dashed #e5e5e5;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: #888;
+            display: block;
+            margin-top: 2px;
+            font-weight: normal;
+        }
+
+        .item-price {
+            text-align: right;
+            font-weight: bold;
+            color: #e65c50;
+            font-size: 16px;
+            vertical-align: top;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .review-card .stars {
+            color: #ffa726;
+            margin-bottom: 15px;
+        }
+
+        .review-card p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .review-card .author {
+            font-weight: bold;
+            color: #222;
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            font-size: 24px;
+            color: #ff6f61;
+            margin-top: 3px;
+        }
+
+        .info-item h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: #666;
+        }
+
+        .map-box {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            height: 100%;
+            min-height: 300px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+
+        footer .social-icons {
+            margin-bottom: 20px;
+        }
+
+        footer .social-icons a {
+            color: white;
+            font-size: 22px;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        footer .social-icons a:hover {
+            color: #ff6f61;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .about-grid, .features-grid, .menu-grid, .testimonials-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 { font-size: 38px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fa-solid fa-blender"></i> Harish Juice & Confectionery</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Fresh Juices & Sweet Delights</h1>
+            <p>Your daily dose of 100% natural health, taste, and premium snacks.</p>
+            <div class="cta-buttons">
+                <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Explore Menu</a>
+                <a href="tel:+919876543210" class="btn btn-secondary"><i class="fa-solid fa-phone"></i> Call to Order</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-title">Welcome to <span>Our Shop</span></h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Serving Happiness Since 1997</h3>
+                <p>At Harish Juice & Confectionery, we believe in pure taste and unmatched hygiene. Whether you're looking to fuel your morning with a nutrient-rich fresh cold-pressed fruit juice, treat yourself to a custom-designed birthday cake, or grab a quick savory snack, we have something perfectly crafted for you.</p>
+                <p>We source all our fruits directly from premium farms daily and use only the highest quality ingredients in our bakery products to guarantee absolute freshness.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h4>100% Fresh & Pure</h4>
+                    <p>No artificial colors, flavors, or harmful preservatives used.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-hand-sparkles"></i>
+                    <h4>Ultimate Hygiene</h4>
+                    <p>Strict sanitization standards across all fruit handling and baking protocols.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <h4>Custom Orders</h4>
+                    <p>Get custom-themed birthday cakes and bulk party snack packages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" style="background: #ff6f61; color: white; padding: 40px 0; text-align: center; margin: 40px 0; border-radius: 15px;">
+        <h2 style="color: white; margin-bottom: 10px;">🔥 Hot Weekly Offers!</h2>
+        <p style="font-size: 20px;">Flash your Gym ID for <strong>10% OFF</strong> on all Fitness Meals!</p>
+        <p style="font-size: 18px; margin-top: 10px;">Buy any 1kg Cake & get <strong>Flat 15% OFF</strong> on Birthday Decor Kits!</p>
+    </section>
+
+    <section id="menu" class="container">
+        <h2 class="section-title">Explore <span>Our Menu</span></h2>
+        <div class="menu-grid">
+            
+            <div class="menu-category">
+                <h3>Fresh Health Juices <i class="fa-solid fa-glass-water"></i></h3>
+                <table class="menu-table">
+                    <tr>
+                        <td class="item-name">Premium Mixed Fruit Juice <span class="item-desc">Apple, Pomegranate, Orange, and Pineapple blend</span></td>
+                        <td class="item-price">₹70</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Fresh Orange/Mosambi Juice <span class="item-desc">Freshly squeezed, served chilled without water</span></td>
+                        <td class="item-price">₹60</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Pure Pomegranate (Anar) Juice <span class="item-desc">Rich in antioxidants, 100% natural seed extraction</span></td>
+                        <td class="item-price">₹90</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Immunity Booster Special <span class="item-desc">Healthy mix of Beetroot, Carrot, Ginger, and Mint</span></td>
+                        <td class="item-price">₹80</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="menu-category">
+                <h3>Thick Shakes & Smoothies <i class="fa-solid fa-ice-cream"></i></h3>
+                <table class="menu-table">
+                    <tr>
+                        <td class="item-name">Mango Alphonso Thick Shake <span class="item-desc">Made with premium Alphonso pulp and vanilla ice cream</span></td>
+                        <td class="item-price">₹80</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Loaded Chocolate Brownie Shake <span class="item-desc">Blended with actual brownie chunks and chocolate syrup</span></td>
+                        <td class="item-price">₹100</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Kaju Badam Dry Fruit Shake <span class="item-desc">Rich creamy shake packed with crushed almonds and cashews</span></td>
+                        <td class="item-price">₹120</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Classic Strawberry Shake <span class="item-desc">Chilled Milk, fresh strawberry chunks, and whipping cream</span></td>
+                        <td class="item-price">₹80</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="menu-category">
+                <h3>Bakery & Confectionery <i class="fa-solid fa-birthday-cake"></i></h3>
+                <table class="menu-table">
+                    <tr>
+                        <td class="item-name">Black Forest / Red Velvet Pastry <span class="item-desc">Super soft layered eggless fresh cream pastry slice</span></td>
+                        <td class="item-price">₹50</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Custom Celebration Cakes (per pond) <span class="item-desc">Available in Pineapple, Chocolate, Truffle (Order 4 hours ahead)</span></td>
+                        <td class="item-price">₹200</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Assorted Premium Chocolate Box <span class="item-desc">Perfect for gifting during festivals and birthdays</span></td>
+                        <td class="item-price">₹180</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Fresh Butter Cookies (250g) <span class="item-desc">Crispy, oven-baked melt-in-mouth bakery biscuits</span></td>
+                        <td class="item-price">₹90</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="menu-category">
+                <h3>Quick Savory Bites <i class="fa-solid fa-pizza-slice"></i></h3>
+                <table class="menu-table">
+                    <tr>
+                        <td class="item-name">Cheese Grilled Veg Sandwich <span class="item-desc">Toasted bread loaded with dynamic greens and mozzarella</span></td>
+                        <td class="item-price">₹60</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Baked Patty <span class="item-desc">Flaky golden puff pastry stuffed with spicy paneer</span></td>
+                        <td class="item-price">₹30</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name"> Green salad <span class="item-desc">with all sesonable veggies</span></td>
+                        <td class="item-price">₹70</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name">Fruit salad <span class="item-desc">with all seosonable fruit</span></td>
+                        <td class="item-price">₹65</td>
+                    </tr>
+                    <tr>
+                        <td class="item-name"> Sweet corn <span class="item-desc">boiled or with fry as choice</span></td>
+                        <td class="item-price">₹50</td>
+                     </tr   
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="reviews" class="container">
+        <h2 class="section-title">What Our <span>Customers Say</span></h2>
+        <div class="testimonials-grid">
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"The Mango Thick Shake here is out of this world! They don't compromise on fruit quantity, and you can clearly taste the premium quality. Highly hygienic setup too!"</p>
+                <div class="author">- Amit Sharma</div>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                <p>"We regularly order custom cakes for family birthdays from Harish. The cakes are always incredibly soft, eggless, fresh, and beautifully decorated exactly as requested."</p>
+                <div class="author">- Priya Gupta</div>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"Best spot in town for refreshing juices after a workout. Their Immunity Booster juice is clean, fresh, and perfectly balanced. The staff is very polite."</p>
+                <div class="author">- Harish Kumar</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2 class="section-title">Visit <span>Or Contact Us</span></h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Main Market, Near budana road, Narnaund, Haryana - 125039</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call to Order / Inquiries</h4>
+                        <p>+91 7015949101<br>+91 9466088845</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Working Hours</h4>
+                        <p>Monday - Sunday: 09:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13944.402484643323!2d76.13628464458005!3d29.09540029999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391217aaaaaaabab%3A0x1234567890abcdef!2sNarnaund%2C%20Haryana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #fff9f6; padding: 40px; text-align: center; border: 2px dashed #ff6f61; border-radius: 15px; margin: 20px auto; width: 85%; max-width: 800px;">
+        <h3>📸 Snap & Win!</h3>
+        <p>Love our shakes or snacks? Tag us in your story or post!</p>
+        <h4 style="color: #ff6f61; margin: 15px 0;">Get a surprise reward on your next visit!</h4>
+        <p>Show your post to our staff when you order next.</p>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p>© 2026 Harish Juice & Confectionery. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
